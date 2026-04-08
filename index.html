@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinco Noites na Unisantos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="game-container">
+            <canvas id="gameCanvas"></canvas>
+
+            <div id="hud" class="in-game-ui hidden">
+                <div id="stats">
+                    <p>Sala: <span id="room-name">-</span></p>
+                    <p>Pos: <span id="pos-x">0</span>, <span id="pos-y">0</span></p>
+                    <p>Angle: <span id="angle">0</span>°</p>
+                    <p>FPS: <span id="fps">0</span></p>
+                    <p id="multiplayer-status">Players: 1</p>
+                    <p id="player-life-status">Estado: vivo</p>
+                    <p id="spectator-status">Visao: propria</p>
+                </div>
+            </div>
+
+            <div id="info-panel" class="in-game-ui hidden">
+                <ul>
+                    <li><strong>W/A/S/D</strong> - Andar</li>
+                    <li><strong>Mouse</strong> - Olhar</li>
+                </ul>
+            </div>
+
+            <div id="menu-screen" class="screen active">
+                <img id="menu-logo" src="assets/logo.png" alt="Logo do jogo">
+                <h1>CINCO NOITES NA UNISANTOS</h1>
+                <button id="start-button" class="primary-button" type="button">Iniciar</button>
+            </div>
+
+            <div id="browser-screen" class="screen">
+                <div class="panel browser-layout">
+                    <div class="panel-column">
+                        <p class="screen-kicker">Criar sala</p>
+                        <label class="field">
+                            <span>Seu nome</span>
+                            <input id="player-name-input" maxlength="22" placeholder="Seu nome">
+                        </label>
+                        <label class="field">
+                            <span>Nome da sala</span>
+                            <input id="room-name-input" maxlength="22" placeholder="Sala do terror">
+                        </label>
+                        <button id="create-room-button" class="primary-button" type="button">Criar sala</button>
+                        <button id="back-to-menu-button" class="ghost-button" type="button">Voltar</button>
+                        <p id="room-limit-note" class="support-text"></p>
+                    </div>
+
+                    <div class="panel-column">
+                        <div class="row-head">
+                            <div>
+                                <p class="screen-kicker">Salas abertas</p>
+                                <h2>Entrar em partida</h2>
+                            </div>
+                            <button id="refresh-rooms-button" class="ghost-button" type="button">Atualizar</button>
+                        </div>
+                        <div id="room-list" class="card-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lobby-screen" class="screen">
+                <div class="panel browser-layout">
+                    <div class="panel-column">
+                        <p id="lobby-room-code" class="screen-kicker">Sala</p>
+                        <h2 id="lobby-room-name">Aguardando sala</h2>
+                        <p class="support-text">Mapa enorme, professor nextbot e espectador para quem morrer.</p>
+                        <button id="launch-game-button" class="primary-button" type="button">Comecar partida</button>
+                        <button id="leave-room-button" class="ghost-button" type="button">Sair da sala</button>
+                        <p id="host-note" class="support-text"></p>
+                    </div>
+
+                    <div class="panel-column">
+                        <p class="screen-kicker">Jogadores</p>
+                        <div id="player-list" class="card-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-overlay" class="screen-overlay hidden">
+                <div class="overlay-card">
+                    <strong id="overlay-title">Todos morreram</strong>
+                    <p id="overlay-copy">Voltando ao menu...</p>
+                </div>
+            </div>
+
+            <div id="jumpscare-overlay" class="jumpscare-overlay hidden">
+                <img id="jumpscare-image" src="assets/jumpscare.png" alt="Jumpscare">
+            </div>
+
+            <div id="death-overlay" class="death-overlay hidden">
+                <div class="death-card">
+                    <strong>Voce morreu.</strong>
+                    <p id="death-copy">Espectando o proximo jogador...</p>
+                </div>
+            </div>
+
+            <div id="toast" class="toast hidden"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
